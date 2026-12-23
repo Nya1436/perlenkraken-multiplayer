@@ -22,6 +22,14 @@ function publish() {
 }
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (req.method === 'GET' && url.pathname === '/robots.txt') {
+    res.writeHead(200, {'Content-Type':'text/plain; charset=utf-8'});
+    return res.end('User-agent: *\nAllow: /\nSitemap: https://perlenkraken-multiplayer.onrender.com/sitemap.xml\n');
+  }
+  if (req.method === 'GET' && url.pathname === '/sitemap.xml') {
+    res.writeHead(200, {'Content-Type':'application/xml; charset=utf-8'});
+    return res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://perlenkraken-multiplayer.onrender.com/</loc></url></urlset>');
+  }
   if (req.method === 'GET' && url.pathname === '/health') {
     res.writeHead(200, {'Content-Type':'application/json'});
     const addresses=Object.values(os.networkInterfaces()).flat().filter(a=>a&&a.family==='IPv4'&&!a.internal).map(a=>'http://'+a.address+':'+port);
