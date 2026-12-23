@@ -1,0 +1,11 @@
+{
+  "name": "perlenkraken-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node Perlenkraken_Server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
